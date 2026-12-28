@@ -3,4 +3,4 @@ const A={};for(const k of['sky','wear','rust','conc','concN','concR','wood','wat
 let s=fs.readFileSync('src/page.html','utf8');const P=(a,b)=>{if(!s.includes(a))throw a;s=s.replace(a,()=>b)};
 P('/*FONT*/',`@font-face{font-family:"Saira Stencil One";font-display:block;src:url(data:font/woff2;base64,${fs.readFileSync('node_modules/@fontsource/saira-stencil-one/files/saira-stencil-one-latin-400-normal.woff2','base64')}) format("woff2")}`);
 P('/*QR*/',R('node_modules/qrcode-generator/dist/qrcode.js'));P('/*ASSETS*/','const ASSETS='+JSON.stringify(A)+';');P('/*YARD*/',R('yard.min.js'));
-fs.writeFileSync('index.html',s);console.log((s.length/1e6).toFixed(2)+' MB');
+const ver=String(Date.now());P('/*VER*/',ver);fs.writeFileSync('index.html',s);fs.writeFileSync('version.txt',ver);console.log((s.length/1e6).toFixed(2)+' MB');
