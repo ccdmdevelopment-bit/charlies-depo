@@ -1,0 +1,6 @@
+const fs=require('fs');const D=(f,m)=>`data:${m};base64,`+fs.readFileSync('assets/'+f,'base64'),R=f=>fs.readFileSync(f,'utf8').replace(/<\/script/gi,'<\\/script');
+const A={};for(const k of['sky','wear','rust','conc','concN','concR','wood','water','puddle'])A[k]=D(k+'.jpg','image/jpeg');A.grime=D('grime.webp','image/webp');A.env=D('env.hdr','application/octet-stream');A.font=D('sten.ttf','font/ttf');for(const k of['hit0','hit1','hit2'])A[k]=D(k+'.mp3','audio/mpeg');
+let s=fs.readFileSync('src/page.html','utf8');const P=(a,b)=>{if(!s.includes(a))throw a;s=s.replace(a,()=>b)};
+P('/*FONT*/',`@font-face{font-family:"Saira Stencil One";font-display:block;src:url(data:font/woff2;base64,${fs.readFileSync('node_modules/@fontsource/saira-stencil-one/files/saira-stencil-one-latin-400-normal.woff2','base64')}) format("woff2")}`);
+P('/*QR*/',R('node_modules/qrcode-generator/dist/qrcode.js'));P('/*ASSETS*/','const ASSETS='+JSON.stringify(A)+';');P('/*YARD*/',R('yard.min.js'));
+fs.writeFileSync('index.html',s);console.log((s.length/1e6).toFixed(2)+' MB');
